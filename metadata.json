@@ -1,0 +1,6 @@
+{
+  "name": "Crepello — 3D Fresh Bilingual Café",
+  "description": "Bilingual English/Arabic ordering storefront for Crepello on University Street, Irbid, built with daisyUI, HonoJS, and GitHub Pages demo support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

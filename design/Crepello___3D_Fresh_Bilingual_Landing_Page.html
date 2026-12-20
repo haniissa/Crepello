@@ -1,0 +1,996 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crepello — 3D Fresh Bilingual Experience | University Street, Irbid</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'light-primary': '#C8430C',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#A33305',
+            'light-secondary': '#1E5B3A',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#E4F2EA',
+            'light-on-secondary-container': '#123D25',
+            'light-tertiary': '#7C3E00',
+            'light-tertiary-container': '#FFF0E1',
+            'light-on-tertiary-container': '#4A2300',
+            'light-surface': '#FBF7F2',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F5EDE4',
+            'light-surface-container': '#EDE1D4',
+            'light-on-surface': '#1E120B',
+            'light-on-surface-variant': '#5C4538',
+            'light-outline-variant': '#DFCBB8',
+            'light-inverse-surface': '#1E120B',
+            'accent': '#D97707',
+            'success': '#15803D',
+          },
+          fontFamily: {
+            'headline': ['"Syne"', 'sans-serif'],
+            'title': ['"DM Sans"', 'sans-serif'],
+            'body': ['"DM Sans"', 'sans-serif'],
+            'label': ['"DM Sans"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg': ['50px', { lineHeight: '54px', letterSpacing: '-0.8px', fontWeight: '800' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '800' }],
+            'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '700' }],
+            'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'headline-md': ['24px', { lineHeight: '30px', fontWeight: '700' }],
+            'title-lg': ['20px', { lineHeight: '26px', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '22px', fontWeight: '700' }],
+            'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', fontWeight: '700' }],
+            'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+          },
+          borderRadius: {
+            'DEFAULT': '14px',
+            'lg': '20px',
+            'xl': '28px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '56px',
+            'page-margin': '24px',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html[dir="rtl"] body,
+    html[dir="rtl"] h1,
+    html[dir="rtl"] h2,
+    html[dir="rtl"] h3,
+    html[dir="rtl"] button,
+    html[dir="rtl"] a,
+    html[dir="rtl"] p,
+    html[dir="rtl"] span {
+      font-family: 'Cairo', 'DM Sans', sans-serif;
+    }
+
+    /* 3D Perspective & Tactile Depth System */
+    .perspective-stage {
+      perspective: 1200px;
+    }
+    .card-3d-wrap {
+      perspective: 900px;
+    }
+    .card-3d {
+      transform-style: preserve-3d;
+      transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 220ms ease;
+      box-shadow: 0 18px 36px -14px rgba(30, 18, 11, 0.16), 0 4px 10px -2px rgba(30, 18, 11, 0.08);
+    }
+    .card-3d:hover {
+      box-shadow: 0 28px 48px -14px rgba(30, 18, 11, 0.24), 0 8px 18px -4px rgba(200, 67, 12, 0.16);
+    }
+    .hero-3d-frame {
+      transform-style: preserve-3d;
+      transform: rotateY(-6deg) rotateX(4deg);
+      transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      box-shadow: 20px 28px 50px -12px rgba(30, 18, 11, 0.28), 0 6px 0 #DFCBB8;
+    }
+    .hero-3d-badge {
+      transform: translateZ(42px);
+      box-shadow: 0 16px 32px -8px rgba(30, 18, 11, 0.28);
+    }
+    .hero-3d-badge-bottom {
+      transform: translateZ(34px);
+      box-shadow: 0 16px 32px -8px rgba(30, 18, 11, 0.28);
+    }
+    .btn-3d {
+      box-shadow: 0 5px 0 #8F2B04, 0 12px 24px -6px rgba(200, 67, 12, 0.35);
+      transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+    }
+    .btn-3d:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 #8F2B04, 0 16px 28px -6px rgba(200, 67, 12, 0.42);
+    }
+    .btn-3d:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #8F2B04, 0 6px 12px -4px rgba(200, 67, 12, 0.3);
+    }
+    .btn-3d-soft {
+      box-shadow: 0 4px 0 #DFCBB8, 0 10px 20px -6px rgba(30, 18, 11, 0.1);
+      transition: transform 120ms ease, box-shadow 120ms ease;
+    }
+    .btn-3d-soft:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #DFCBB8, 0 14px 24px -6px rgba(30, 18, 11, 0.14);
+    }
+    .photo-tilt-left {
+      transform: rotate(-2.5deg);
+      box-shadow: 0 20px 40px -12px rgba(30, 18, 11, 0.25);
+      transition: transform 240ms ease;
+    }
+    .photo-tilt-left:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+    .photo-tilt-right {
+      transform: rotate(2.5deg);
+      box-shadow: 0 20px 40px -12px rgba(30, 18, 11, 0.25);
+      transition: transform 240ms ease;
+    }
+    .photo-tilt-right:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Floating Warm Header -->
+    <header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-md lg:px-page-margin py-3 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <div class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 btn-3d">
+            <span class="font-headline text-title-lg" aria-hidden="true">C</span>
+          </div>
+          <div class="min-w-0">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface block truncate" data-i18n="brandName">Crepello</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant block truncate" data-i18n="brandLoc">University St, Irbid</span>
+          </div>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-gutter-lg" aria-label="Primary">
+          <a href="#menu" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary" data-i18n="navMenu">Menu</a>
+          <a href="#services" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary" data-i18n="navServices">Service Options</a>
+          <a href="#visit" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary" data-i18n="navVisit">Visit Us</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button id="lang-toggle" type="button" class="btn-3d-soft inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">translate</span>
+            <span id="lang-label" data-design-text-token="label-md" class="font-label text-label-md">العربية</span>
+          </button>
+
+          <button id="open-bag-btn" type="button" class="btn-3d inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 bg-light-primary text-light-on-primary rounded font-label">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg hidden sm:inline" data-i18n="navBag">Order Bag</span>
+            <span id="header-bag-count" data-design-text-token="label-md" class="font-label text-label-md bg-light-surface-container-lowest text-light-primary px-2 py-0.5 rounded-full tabular-nums">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 3D Perspective Hero Stage -->
+      <section class="bg-light-surface-container-low border-b border-light-outline-variant overflow-hidden">
+        <div class="max-w-[1200px] mx-auto px-gutter-md lg:px-page-margin py-gutter-xl lg:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+          <!-- Left Column: Headlines, 5 Service Modes & Tactile 3D CTAs -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container border border-light-outline-variant">
+                <span class="material-symbols-outlined text-label-lg text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums" data-i18n="heroRating">4.8 ★ (5,989+ Reviews)</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">schedule</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md" data-i18n="heroHours">Open Today until 1:00 AM</span>
+              </span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md">
+              <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance" data-i18n="heroTitle">
+                Crave-worthy crepes, waffles &amp; coffee — crafted fresh in 3D layers of flavor.
+              </h1>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-i18n="heroSubtitle">
+                From crispy pistachio Dubai Chocolate Crepes and Basque La Vina Cheesecake to savory Pizza Crepes on University Street, Irbid.
+              </p>
+            </div>
+
+            <!-- Interactive 3D Service Pill Selector -->
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md card-3d flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant" data-i18n="serviceLabel">Choose your service option:</span>
+              <div id="hero-service-tabs" role="tablist" aria-label="Service options" class="flex flex-wrap gap-gutter-sm">
+                <button type="button" role="tab" aria-selected="true" data-service="delivery" class="service-btn inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">delivery_dining</span>
+                  <span data-design-text-token="label-md" data-i18n="svcDelivery">Delivery</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-service="nocontact" class="service-btn inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-md">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+                  <span data-design-text-token="label-md" data-i18n="svcNoContact">No-contact delivery</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-service="takeaway" class="service-btn inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-md">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">takeout_dining</span>
+                  <span data-design-text-token="label-md" data-i18n="svcTakeaway">Takeaway</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-service="dinein" class="service-btn inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-md">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant</span>
+                  <span data-design-text-token="label-md" data-i18n="svcDineIn">Dine-in</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-service="onsite" class="service-btn inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-md">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+                  <span data-design-text-token="label-md" data-i18n="svcOnSite">On-site services</span>
+                </button>
+              </div>
+              <p id="service-perk-text" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface pt-gutter-xs" data-i18n="perkDelivery">
+                Hot &amp; sealed doorstep delivery across Irbid in 30–40 mins via direct WhatsApp, Talabat, or Careem.
+              </p>
+            </div>
+
+            <!-- Tactile 3D CTAs -->
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="#menu" class="btn-3d inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 bg-light-primary text-light-on-primary rounded font-label">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant_menu</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg" data-i18n="ctaOrderMenu">Build Your Order</span>
+              </a>
+
+              <a href="https://wa.me/962798360008?text=Hello%20Crepello%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" class="btn-3d-soft inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 bg-light-surface-container-lowest text-light-on-surface rounded border border-light-outline-variant font-label">
+                <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg" data-i18n="ctaWhatsappDirect">WhatsApp Order</span>
+              </a>
+
+              <a href="https://www.google.com/maps/place/Crepello/@32.5351616,35.8518038,17z" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-3 text-light-primary-container font-label text-label-lg hover:underline">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
+                <span data-design-text-token="label-lg" data-i18n="ctaDirections">Get Directions</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive 3D Floating Platter Stage -->
+          <div class="lg:col-span-5 perspective-stage py-gutter-md">
+            <div id="hero-3d-stage" class="hero-3d-frame relative bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCjUr0hkK5frXQfgwPmsinmr4S9fvlIa_yp49393cSreTdfDc4pS-0-MaCzLKeLUiLsVC4krQ4Fwbj6qWn08Buc7Y1zyyz1qya4hHdXaw8XnLhDZ91r_emygEHvbJt-vNY562BhnEVGkhxFmVTMmQfte-Fsa3pC31WrZ1zHyVmTY-u1ZDH62WFDveY2vqu6JmvEDDiRKF6ADm0OtXwI7MzeQU_yhNGyafX1RDre7brRHHd_hvuAeT1NsmH6" alt="Crepello Dubai Chocolate Crepe with crispy pistachio kunafa and Belgian milk chocolate" class="w-full h-72 sm:h-80 lg:h-96 object-cover rounded-lg block" loading="eager" data-stitch-original-src="4f666442d7349eb9===../../uploads/alf8eb545yu6otemujiu0uhc32ejlwd0xjfx7n_u-048239.jpg">
+
+              <!-- Floating 3D Depth Badge Top -->
+              <div class="hero-3d-badge absolute -top-4 -start-3 bg-light-secondary text-light-on-secondary px-4 py-2 rounded-full flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_fire_department</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md" data-i18n="floatBadgeTop">Freshly Drizzled</span>
+              </div>
+
+              <!-- Floating 3D Depth Card Bottom -->
+              <div class="hero-3d-badge-bottom absolute -bottom-5 end-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg px-4 py-3 flex items-center gap-gutter-md">
+                <div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant block" data-i18n="quickStat1Label">Best Seller</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface" data-i18n="quickStat1Val">Dubai Crepe</span>
+                </div>
+                <div class="px-3 py-1 rounded bg-light-primary text-light-on-primary font-label text-label-lg tabular-nums">
+                  3.95 <span data-i18n="currency">JOD</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 3D Interactive Menu Grid -->
+      <section id="menu" class="py-gutter-xl lg:py-section">
+        <div class="max-w-[1200px] mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-gutter-lg">
+
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-i18n="menuHeading">
+                Order Crepello’s Best Sellers
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose" data-i18n="menuSubheading">
+                Hover or tap any 3D dish card to add it to your order bag, then send directly via WhatsApp.
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant self-start md:self-auto">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">local_offer</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md" data-i18n="promoBadge">Free delivery over 12 JOD</span>
+            </span>
+          </div>
+
+          <!-- Category Tabs -->
+          <div id="menu-tablist" role="tablist" aria-label="Menu categories" class="flex flex-wrap gap-gutter-sm">
+            <button type="button" role="tab" aria-selected="true" data-cat="sweets" class="menu-tab btn-3d px-gutter-md py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">
+              <span data-design-text-token="label-lg" data-i18n="tabSweets">Sweet Crepes &amp; Waffles</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-cat="savory" class="menu-tab btn-3d-soft px-gutter-md py-2.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg">
+              <span data-design-text-token="label-lg" data-i18n="tabSavory">Savory &amp; Pizza Crepes</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-cat="cakes" class="menu-tab btn-3d-soft px-gutter-md py-2.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg">
+              <span data-design-text-token="label-lg" data-i18n="tabCakes">Cakes &amp; Cheesecake</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-cat="drinks" class="menu-tab btn-3d-soft px-gutter-md py-2.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg">
+              <span data-design-text-token="label-lg" data-i18n="tabDrinks">Coffee &amp; Smoothies</span>
+            </button>
+          </div>
+
+          <!-- 3D Tilt Menu Grid -->
+          <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-xl items-stretch pt-gutter-sm">
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 3D Tilted Garden Patio & Group Dining Showcase -->
+      <section id="services" class="bg-light-surface-container-low border-y border-light-outline-variant py-gutter-xl lg:py-section overflow-x-clip">
+        <div class="max-w-[1200px] mx-auto px-gutter-md lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+          <div class="lg:col-span-6 grid grid-cols-2 gap-gutter-lg py-gutter-md">
+            <div class="photo-tilt-left bg-light-surface-container-lowest p-2 rounded-lg border border-light-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAgiS3K-cVgjWjg0KW-JhuBJrQ55vhGaKfCw2coY6PZv9NHqpLl8nY3PyRVzoj_L-fZ_b8gYar01M25oK5r4eyuI_2C0Ov07VU9tsJYdeeZ8P4ikiOjs-Dh5AbmuxMa3M5uQ5nbma-daNA127bJoHFInhG5Do_RvhDJA7t8ZDMUKrGmgUdMz2efBisRsYflox9npZ764vEN19Xzzn5cbiBcMPc4OoW1seb0yCEvTeZSigbmOz8G4-wA8XoZ" alt="Crepello sunlit garden terrace with hanging ivy and outdoor tables" class="w-full h-56 sm:h-64 object-cover rounded block" loading="eager" data-stitch-original-src="e037ed5fb158b745===../../uploads/alf8eb5rw7yla7ov6bjjc2fjm7wutupx6cth3yng-ad57f3.jpg">
+            </div>
+            <div class="photo-tilt-right bg-light-surface-container-lowest p-2 rounded-lg border border-light-outline-variant mt-gutter-lg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDmphJEEbhKs5eMgppc32m9RfPkopwSkyAll54r7IOTTtXpFtREYtX3G127m7Afd9i7gUidg54lCeGvBHPzpEaRtdhQV3nDPVq9WD0hIPA2dwxdsafJLsKJFpOVTVHMn2Y1C-wb_4GprTSgnWPqqYlSqhGA9-FvxCfn4PWrE6A0_DbfYTLC0JGhT9onmhcDvLEj9XGvaBgB1KJmfifJF9LELAsv_wwlO_TSqdthFnEO7gxf8yLLfyefHRj3" alt="Crepello group dining table for on-site gatherings and celebrations" class="w-full h-56 sm:h-64 object-cover rounded block" loading="eager" data-stitch-original-src="db083ec735da2012===../../uploads/alf8eb501zmtzljjbvvj-sum6kz-wmriga9nwhv2-9e8169.png">
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-i18n="patioHeading">
+                Garden Patio, Group Tables &amp; Contactless Delivery
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-i18n="patioCopy">
+                Whether you’re grabbing a quick takeaway coffee between lectures, hosting a birthday at our long indoor table, or relaxing under the ivy lights, Crepello is built for every moment.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="card-3d p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary shrink-0" aria-hidden="true">verified_user</span>
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface" data-i18n="svcCard1Title">No-contact delivery</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-balance" data-i18n="svcCard1Desc">Tamper-sealed packaging dropped at your door.</p>
+                </div>
+              </div>
+              <div class="card-3d p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary shrink-0" aria-hidden="true">takeout_dining</span>
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface" data-i18n="svcCard2Title">Express Takeaway</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant" data-i18n="svcCard2Desc">Pre-order on WhatsApp and skip the counter line.</p>
+                </div>
+              </div>
+              <div class="card-3d p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary shrink-0" aria-hidden="true">deck</span>
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface" data-i18n="svcCard3Title">Dine-in Terrace</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant" data-i18n="svcCard3Desc">Indoor booths and lush outdoor garden seating.</p>
+                </div>
+              </div>
+              <div class="card-3d p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary shrink-0" aria-hidden="true">groups</span>
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface" data-i18n="svcCard4Title">On-site Services</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant" data-i18n="svcCard4Desc">Group table reservations &amp; dessert platters.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Branch Location & Social Proof -->
+      <section id="visit" class="py-gutter-xl lg:py-section">
+        <div class="max-w-[1200px] mx-auto px-gutter-md lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+
+          <div class="lg:col-span-7 card-3d bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg lg:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-i18n="visitHeading">
+                  Visit Crepello — University Street
+                </h2>
+                <span class="px-3 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-md shrink-0" data-i18n="visitBadge">Irbid, Jordan</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-sm">
+                <div class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-light-primary shrink-0" aria-hidden="true">location_on</span>
+                  <div>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant block" data-i18n="addrLabel">Address</span>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface" data-i18n="addrVal">University Street (شارع الجامعة), Irbid</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-light-primary shrink-0" aria-hidden="true">call</span>
+                  <div>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant block" data-i18n="phoneLabel">Phone &amp; WhatsApp</span>
+                    <a href="tel:+962798360008" data-design-text-token="body-md" class="font-body text-body-md text-light-primary tabular-nums hover:underline" dir="ltr">+962 7 9836 0008</a>
+                  </div>
+                </div>
+                <div class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-light-primary shrink-0" aria-hidden="true">schedule</span>
+                  <div>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant block" data-i18n="hoursLabel">Opening Hours</span>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface" data-i18n="hoursVal">Sat–Thu: 8:45 AM – 1:00 AM · Fri: 3:30 PM – 1:00 AM</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-light-primary shrink-0" aria-hidden="true">local_shipping</span>
+                  <div>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant block" data-i18n="appsLabel">Delivery Partners</span>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface" data-i18n="appsVal">Talabat · Careem Food · Direct WhatsApp</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+              <a href="https://www.google.com/maps/place/Crepello/@32.5351616,35.8518038,17z" target="_blank" rel="noopener noreferrer" class="btn-3d inline-flex items-center gap-gutter-sm px-gutter-lg py-3 bg-light-primary text-light-on-primary rounded font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">map</span>
+                <span data-design-text-token="label-lg" data-i18n="btnOpenMap">Open in Google Maps</span>
+              </a>
+              <a href="tel:+962798360008" class="btn-3d-soft inline-flex items-center gap-gutter-sm px-gutter-lg py-3 bg-light-surface-container-low text-light-on-surface rounded border border-light-outline-variant font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+                <span data-design-text-token="label-lg" data-i18n="btnCallNow">Call Branch</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <div class="card-3d border border-light-outline-variant rounded-xl overflow-hidden flex-1 bg-light-surface-container-lowest p-2">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAO42WCycO97SViSmjxxuXFS3xVu5vaBxi6xAO28Fd9APUeFAPtGkEujRtIfL96eakUbg5KV7rPBS_kvLAQjgYd4s16yi-nXNaGh-jUmTKFJjl2zssXqSQvNJiodltM4ZE1TUnX7sSM4aD-IZbPlBMK9FLvnsiuNc0YUBpMaWzbIN4LiUIzG72Pb_k5H6iJoXjeTgUXsVK067gzpuZiBSFlFxvqxwOYIDr3VE8QVL2Dd3KgWJ06JFGR_mQ" alt="Crepello illuminated exterior storefront" class="w-full h-56 lg:h-64 object-cover rounded-lg" data-stitch-original-src="d11c422c5ef838f8===../../uploads/al4_8wj9bjsf0rq-vbofl8o1aoniogrpetlksbvn-42d2b6.png">
+            </div>
+            <blockquote class="card-3d bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-1 text-accent">
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface" data-i18n="guestQuote">
+                “Best dessert spot in Irbid! The Dubai Chocolate Crepe and La Vina cheesecake are unmatched, and the outdoor garden seating is super cozy.”
+              </p>
+              <footer data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant" data-i18n="guestAuthor">
+                — Google &amp; Talabat Verified Guest (4.8 ★)
+              </footer>
+            </blockquote>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="bg-light-surface-container-low border-t border-light-outline-variant py-gutter-lg">
+      <div class="max-w-[1200px] mx-auto px-gutter-md lg:px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant" data-i18n="footerCopy">
+          © 2026 Crepello — University Street, Irbid, Jordan
+        </span>
+        <div class="flex items-center gap-gutter-md">
+          <a href="https://www.talabat.com/jordan/crepello" target="_blank" rel="noopener noreferrer" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary-container hover:underline">Talabat</a>
+          <a href="https://www.careem.com/en-jo/food/city/irbid/brand/crepello-1031020/" target="_blank" rel="noopener noreferrer" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary-container hover:underline">Careem</a>
+          <a href="https://wa.me/962798360008" target="_blank" rel="noopener noreferrer" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary-container hover:underline">WhatsApp</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Interactive Order Bag Drawer -->
+    <div id="bag-backdrop" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex justify-end" hidden>
+      <aside class="w-full max-w-md bg-light-surface-container-lowest border-s border-light-outline-variant flex flex-col justify-between p-gutter-lg overflow-y-auto" aria-label="Order Bag">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between pb-gutter-md border-b border-light-outline-variant">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface" data-i18n="bagTitle">Your Crepello Order</h2>
+            <button id="close-bag-btn" type="button" aria-label="Close order bag" class="inline-flex items-center justify-center w-10 h-10 bg-light-surface-container-low text-light-on-surface rounded border border-light-outline-variant">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <div id="bag-items-list" class="flex flex-col gap-gutter-md">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant" data-i18n="bagEmpty">
+              Your order bag is empty. Add your favorite crepes, waffles, or drinks from the menu!
+            </p>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg border-t border-light-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface" data-i18n="bagTotalLabel">Subtotal</span>
+            <span id="bag-subtotal" data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary tabular-nums">0.00 JOD</span>
+          </div>
+          <a id="whatsapp-checkout-btn" href="https://wa.me/962798360008?text=Hello%20Crepello" target="_blank" rel="noopener noreferrer" class="btn-3d w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 bg-light-primary text-light-on-primary rounded font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+            <span data-design-text-token="label-lg" data-i18n="bagCheckoutBtn">Send Order via WhatsApp</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+
+  </div>
+
+  <script data-stitch-original-script="4f666442d7349eb9===../../uploads/alf8eb545yu6otemujiu0uhc32ejlwd0xjfx7n_u-048239.jpg|||e1049097b95d0ac3===../../uploads/alf8eb7lbiaqrw_nih_i6waalyot2fao2cynfauv-a85ad0.jpg|||308079887845f501===../../uploads/alf8eb67dmbh_gql7uawj8be_sfptjxddyfdjry6-6ca493.jpg|||dfeb139ade9d24d1===../../uploads/alf8eb4donv93e2fovuz_nnncsqnwwd6zjd96jeg-1fa8ae.jpg|||dfeb139ade9d24d1===../../uploads/alf8eb4donv93e2fovuz_nnncsqnwwd6zjd96jeg-1fa8ae.jpg|||dfeb139ade9d24d1===../../uploads/alf8eb4donv93e2fovuz_nnncsqnwwd6zjd96jeg-1fa8ae.jpg|||82133992a7710af1===../../uploads/alf8eb5kzq1e_e7va2dct__exovvgmiv7aoycyo6-5f4055.jpg|||799f4d885d3a3ecf===../../uploads/alf8eb7p_bzqb4uryl7d-jfcnsz4jnfrd4w2fwqi-a50e08.jpg|||780928e3201edd99===../../uploads/alf8eb5ahcu8bgkevi259wdg-ffbyztfo_9g7734-37f67b.jpg|||780928e3201edd99===../../uploads/alf8eb5ahcu8bgkevi259wdg-ffbyztfo_9g7734-37f67b.jpg|||799f4d885d3a3ecf===../../uploads/alf8eb7p_bzqb4uryl7d-jfcnsz4jnfrd4w2fwqi-a50e08.jpg|||799f4d885d3a3ecf===../../uploads/alf8eb7p_bzqb4uryl7d-jfcnsz4jnfrd4w2fwqi-a50e08.jpg">
+    (function () {
+      const i18n = {
+        en: {
+          brandName: "Crepello",
+          brandLoc: "University St, Irbid",
+          navMenu: "Menu",
+          navServices: "Service Options",
+          navVisit: "Visit Us",
+          navBag: "Order Bag",
+          heroRating: "4.8 ★ (5,989+ Reviews)",
+          heroHours: "Open Today until 1:00 AM",
+          heroTitle: "Crave-worthy crepes, waffles & coffee — crafted fresh in 3D layers of flavor.",
+          heroSubtitle: "From crispy pistachio Dubai Chocolate Crepes and Basque La Vina Cheesecake to savory Pizza Crepes on University Street, Irbid.",
+          serviceLabel: "Choose your service option:",
+          svcDelivery: "Delivery",
+          svcNoContact: "No-contact delivery",
+          svcTakeaway: "Takeaway",
+          svcDineIn: "Dine-in",
+          svcOnSite: "On-site services",
+          perkDelivery: "Hot & sealed doorstep delivery across Irbid in 30–40 mins via direct WhatsApp, Talabat, or Careem.",
+          perkNoContact: "Tamper-sealed no-contact drop-off right at your door with digital WhatsApp confirmation.",
+          perkTakeaway: "Order ahead and pick up fresh from our University Street counter in 15 minutes.",
+          perkDineIn: "Enjoy indoor booths or our ivy-lit outdoor garden patio open until 1:00 AM.",
+          perkOnSite: "Hosting friends or family? Reserve our long group table & custom dessert platters.",
+          ctaOrderMenu: "Build Your Order",
+          ctaWhatsappDirect: "WhatsApp Order",
+          ctaDirections: "Get Directions",
+          floatBadgeTop: "Freshly Drizzled",
+          quickStat1Label: "Best Seller",
+          quickStat1Val: "Dubai Crepe",
+          menuHeading: "Order Crepello’s Best Sellers",
+          menuSubheading: "Hover or tap any 3D dish card to add it to your order bag, then send directly via WhatsApp.",
+          promoBadge: "Free delivery over 12 JOD",
+          tabSweets: "Sweet Crepes & Waffles",
+          tabSavory: "Savory & Pizza Crepes",
+          tabCakes: "Cakes & Cheesecake",
+          tabDrinks: "Coffee & Smoothies",
+          patioHeading: "Garden Patio, Group Tables & Contactless Delivery",
+          patioCopy: "Whether you’re grabbing a quick takeaway coffee between lectures, hosting a birthday at our long indoor table, or relaxing under the ivy lights, Crepello is built for every moment.",
+          svcCard1Title: "No-contact delivery",
+          svcCard1Desc: "Tamper-sealed packaging dropped at your door.",
+          svcCard2Title: "Express Takeaway",
+          svcCard2Desc: "Pre-order on WhatsApp and skip the counter line.",
+          svcCard3Title: "Dine-in Terrace",
+          svcCard3Desc: "Indoor booths and lush outdoor garden seating.",
+          svcCard4Title: "On-site Services",
+          svcCard4Desc: "Group table reservations & dessert platters.",
+          visitHeading: "Visit Crepello — University Street",
+          visitBadge: "Irbid, Jordan",
+          addrLabel: "Address",
+          addrVal: "University Street (شارع الجامعة), Irbid",
+          phoneLabel: "Phone & WhatsApp",
+          hoursLabel: "Opening Hours",
+          hoursVal: "Sat–Thu: 8:45 AM – 1:00 AM · Fri: 3:30 PM – 1:00 AM",
+          appsLabel: "Delivery Partners",
+          appsVal: "Talabat · Careem Food · Direct WhatsApp",
+          btnOpenMap: "Open in Google Maps",
+          btnCallNow: "Call Branch",
+          guestQuote: "“Best dessert spot in Irbid! The Dubai Chocolate Crepe and La Vina cheesecake are unmatched, and the outdoor garden seating is super cozy.”",
+          guestAuthor: "— Google & Talabat Verified Guest (4.8 ★)",
+          footerCopy: "© 2026 Crepello — University Street, Irbid, Jordan",
+          bagTitle: "Your Crepello Order",
+          bagEmpty: "Your order bag is empty. Add your favorite crepes, waffles, or drinks from the menu!",
+          bagTotalLabel: "Subtotal",
+          bagCheckoutBtn: "Send Order via WhatsApp",
+          addBtn: "Add to Order",
+          currency: "JOD"
+        },
+        ar: {
+          brandName: "كريبيلو",
+          brandLoc: "شارع الجامعة، إربد",
+          navMenu: "المنيو",
+          navServices: "خيارات الخدمة",
+          navVisit: "موقعنا",
+          navBag: "سلة الطلب",
+          heroRating: "4.8 ★ (+5,989 تقييم)",
+          heroHours: "مفتوح اليوم حتى 1:00 صباحاً",
+          heroTitle: "أشهى كريب ووافل وقهوة مختصة في إربد — بطبقات غنية وتوصيل ساخن.",
+          heroSubtitle: "من كريب شوكولاتة دبي المقرمش وتشيزكيك لافينا إلى كريب البيتزا وتوست الدجاج في فرع شارع الجامعة، إربد.",
+          serviceLabel: "اختر طريقة الخدمة المناسبة:",
+          svcDelivery: "توصيل",
+          svcNoContact: "توصيل بدون تلامس",
+          svcTakeaway: "استلام سفري",
+          svcDineIn: "جلوس في المطعم",
+          svcOnSite: "حجوزات ومجموعات",
+          perkDelivery: "توصيل سريع وساخن لجميع مناطق إربد خلال 30–40 دقيقة عبر واتساب أو طلبات وكريم.",
+          perkNoContact: "تغليف محكم وآمن مع توصيل بدون تلامس حتى باب بيتك وتأكيد فوري عبر واتساب.",
+          perkTakeaway: "اطلب مسبقاً عبر واتساب واستلم طلبك طازجاً من فرع شارع الجامعة خلال 15 دقيقة.",
+          perkDineIn: "استمتع بالجلسات الداخلية أو التراس الخارجي المزين بالإضاءة والزرع حتى 1:00 صباحاً.",
+          perkOnSite: "جمعة أصدقاء أو عائلة؟ احجز طاولتنا الطويلة مع تشكيلة ضيافة وحلويات مخصصة.",
+          ctaOrderMenu: "جهّز طلبك الآن",
+          ctaWhatsappDirect: "اطلب عبر واتساب",
+          ctaDirections: "اتجاهات الموقع",
+          floatBadgeTop: "طازج يومياً",
+          quickStat1Label: "الأكثر طلباً",
+          quickStat1Val: "كريب دبي",
+          menuHeading: "اطلب من الأكثر مبيعاً في كريبيلو",
+          menuSubheading: "اضغط على أي طبق لإضافته إلى سلتك، ثم أرسل الطلب مباشرة عبر واتساب.",
+          promoBadge: "توصيل مجاني للطلبات فوق 12 د.أ",
+          tabSweets: "الكريب والوافل الحلو",
+          tabSavory: "الكريب المالح والبيتزا",
+          tabCakes: "الكيك والتشيزكيك",
+          tabDrinks: "القهوة والسموذي",
+          patioHeading: "تراس الحديقة، طاولات المجموعات والتوصيل الآمن",
+          patioCopy: "سواء كنت تمر لقهوة سريعة بين المحاضرات، أو تحتفل مع أصدقائك على طاولتنا الطويلة، أو تستمتع بأجواء التراس المسائية، كريبيلو وجهتك الأولى في إربد.",
+          svcCard1Title: "توصيل بدون تلامس",
+          svcCard1Desc: "تغليف محكم يصل لباب منزلك بأمان.",
+          svcCard2Title: "استلام سفري سريع",
+          svcCard2Desc: "اطلب عبر واتساب واستلم بدون انتظار.",
+          svcCard3Title: "جلسات داخلية وخارجية",
+          svcCard3Desc: "جلسات مريحة وتراس أخضر دافئ.",
+          svcCard4Title: "خدمات الضيافة والمجموعات",
+          svcCard4Desc: "طاولات كبيرة للمناسبات والجمعات.",
+          visitHeading: "زوروا كريبيلو — شارع الجامعة",
+          visitBadge: "إربد، الأردن",
+          addrLabel: "العنوان",
+          addrVal: "شارع الجامعة، إربد، الأردن",
+          phoneLabel: "الهاتف والواتساب",
+          hoursLabel: "ساعات العمل",
+          hoursVal: "السبت–الخميس: 8:45 ص – 1:00 ص · الجمعة: 3:30 م – 1:00 ص",
+          appsLabel: "شركاء التوصيل",
+          appsVal: "طلبات · كريم فود · واتساب مباشر",
+          btnOpenMap: "افتح في خرائط جوجل",
+          btnCallNow: "اتصل بالفرع",
+          guestQuote: "“أزكى محل حلويات في إربد! كريب شوكولاتة دبي وتشيزكيك لافينا لا يُعلى عليهما، والجلسة الخارجية جداً مريحة.”",
+          guestAuthor: "— تقييم موثق على جوجل وطلبات (4.8 ★)",
+          footerCopy: "© 2026 كريبيلو — شارع الجامعة، إربد، الأردن",
+          bagTitle: "سلة طلبك من كريبيلو",
+          bagEmpty: "سلتك فارغة حالياً. أضف الكريب أو الوافل أو مشروبك المفضل من المنيو!",
+          bagTotalLabel: "المجموع الفرعي",
+          bagCheckoutBtn: "إرسال الطلب عبر واتساب",
+          addBtn: "أضف للطلب",
+          currency: "د.أ"
+        }
+      };
+
+      const menuItems = [
+        {
+          id: "dubai-crepe",
+          cat: "sweets",
+          price: 3.95,
+          img: "https://lh3.googleusercontent.com/aida/ALJJyrCjUr0hkK5frXQfgwPmsinmr4S9fvlIa_yp49393cSreTdfDc4pS-0-MaCzLKeLUiLsVC4krQ4Fwbj6qWn08Buc7Y1zyyz1qya4hHdXaw8XnLhDZ91r_emygEHvbJt-vNY562BhnEVGkhxFmVTMmQfte-Fsa3pC31WrZ1zHyVmTY-u1ZDH62WFDveY2vqu6JmvEDDiRKF6ADm0OtXwI7MzeQU_yhNGyafX1RDre7brRHHd_hvuAeT1NsmH6",
+          en: { name: "Dubai Chocolate Crepe", desc: "Crispy pistachio kunafa filling drizzled with rich Belgian milk chocolate & berries.", tag: "Best Seller" },
+          ar: { name: "كريب شوكولاتة دبي", desc: "محشو بكنافة الفستق المقرمشة ومغطى بالشوكولاتة البلجيكية الفاخرة.", tag: "الأكثر طلباً" }
+        },
+        {
+          id: "fruits-waffle",
+          cat: "sweets",
+          price: 4.50,
+          img: "https://lh3.googleusercontent.com/aida/ALJJyrBd4FyyywU9lKKXYC6x5sVWi357PHMSDh_l2GeVxBkv7F3J0W8kvDl3UdAtQs-tqgFKw8dP8EwhnBnODjwiNyHTpQcWf29e-o5Tky6dFdoy3JaYv5YQXE9zBST6AP721vfHw8zH3EiibD0at8HfMMNqHahMHMvajSE663pqC3iEFbg5TlhYAQ6ZaMiz10R7BqUUSwJ5OHnAO2nmcH5pfSe_DqIwLJiQRg8QnCgfh8CTovECUFdcWD-iIv0",
+          en: { name: "Belgian Chocolate & Fruits Waffle", desc: "Golden crisp waffle topped with melted milk chocolate, fresh strawberry, kiwi & banana.", tag: "Fan Favorite" },
+          ar: { name: "وافل الشوكولاتة والفواكه", desc: "وافل ذهبي مقرمش مع شوكولاتة الحليب الذائبة والفراولة والكيوي والموز.", tag: "مفضل الزبائن" }
+        },
+        {
+          id: "fettuccine-crepe",
+          cat: "sweets",
+          price: 4.50,
+          img: "https://lh3.googleusercontent.com/aida/ALJJyrBWmyeKexQucb4d3t35cjQLRyLOk6td0BwCt-VVmtW0qBww7tZTrCQzIs4pEPRV5gc1Q0lt7bnxMVkiv_YnxiqC7UkZDwhcxv9KpnlKt2OQlvPa8K0VmF-NJ3MN0GO1TSQWrtgq39nqBQ1M27nVkLZOCejLj8gsCQVZ3KxHnqWfDI_pirGDcbzRkKSJfOrC3f2pAN5YULoYZnET1VNKcPPrSHS3GlY-YL4ZsEwnEZNqWGjpdR3IjAAv_Bk",
+          en: { name: "Fettuccine Crepe & Mini Pancakes", desc: "Signature ribbon-cut crepe or mini pancake platter with chocolate crunch pearls.", tag: "Shareable" },
+          ar: { name: "كريب فيتوتشيني وميني بانكيك", desc: "شرائط الكريب أو الميني بانكيك الغنية بالشوكولاتة وكرات الكرنش.", tag: "للمشاركة" }
+        },
+        {
+          id: "pello-toast",
+          cat: "savory",
+          price: 4.95,
+          img: "https://lh3.googleusercontent.com/aida/ALJJyrBspoMnsZ91S1s_qlDOWJ4uUjdKFzFWb6HZS1PjHRZaIH9QhD6ykTIF8HOuiV9uq6HhuS7dYyV0_aSd1DCw8O7Ome3G3MLVEAUotL80KOm-nn6qUhzaU1vECIjl_SqqDNM7N7diUMVECcLH_yuHb3TTLpKjLPpvW0UqN3s089T2N_TwRkJFvTN1UsTR-re2Y6kKJyBLCOVEm0pgUjUHj9oP-ZWwEzZV7ZtjOrY6PTBmunT377cn0oysovIx",
+          en: { name: "Pello Chicken Toast & Salad", desc: "Grilled chicken breast, cheddar & mozzarella, spicy BBQ sauce, served with fresh salad.", tag: "Meal Deal" },
+          ar: { name: "توست دجاج بيلو مع سلطة", desc: "صدر دجاج مشوي مع جبنة الشيدر والموزاريلا وصوص الباربكيو الحار وسلطة طازجة.", tag: "وجبة متكاملة" }
+        },
+        {
+          id: "bbq-pizza-crepe",
+          cat: "savory",
+          price: 5.95,
+          img: "https://lh3.googleusercontent.com/aida/ALJJyrBspoMnsZ91S1s_qlDOWJ4uUjdKFzFWb6HZS1PjHRZaIH9QhD6ykTIF8HOuiV9uq6HhuS7dYyV0_aSd1DCw8O7Ome3G3MLVEAUotL80KOm-nn6qUhzaU1vECIjl_SqqDNM7N7diUMVECcLH_yuHb3TTLpKjLPpvW0UqN3s089T2N_TwRkJFvTN1UsTR-re2Y6kKJyBLCOVEm0pgUjUHj9oP-ZWwEzZV7ZtjOrY6PTBmunT377cn0oysovIx",
+          en: { name: "BBQ Chicken Pizza Crepe", desc: "Oven-baked savory crepe topped with grilled chicken, mozzarella, red onion & BBQ sauce.", tag: "Oven Baked" },
+          ar: { name: "كريب بيتزا دجاج باربكيو", desc: "كريب مالح مخبوز بالفرن مع الدجاج المشوي والموزاريلا والبصل الأحمر وصوص الباربكيو.", tag: "مخبوز بالفرن" }
+        },
+        {
+          id: "cheesy-mushroom-crepe",
+          cat: "savory",
+          price: 5.95,
+          img: "https://lh3.googleusercontent.com/aida/ALJJyrBspoMnsZ91S1s_qlDOWJ4uUjdKFzFWb6HZS1PjHRZaIH9QhD6ykTIF8HOuiV9uq6HhuS7dYyV0_aSd1DCw8O7Ome3G3MLVEAUotL80KOm-nn6qUhzaU1vECIjl_SqqDNM7N7diUMVECcLH_yuHb3TTLpKjLPpvW0UqN3s089T2N_TwRkJFvTN1UsTR-re2Y6kKJyBLCOVEm0pgUjUHj9oP-ZWwEzZV7ZtjOrY6PTBmunT377cn0oysovIx",
+          en: { name: "Cheesy Truffle Mushroom Crepe", desc: "Three-cheese blend with fresh mushrooms, pesto & truffle cream in a savory crepe.", tag: "Chef Pick" },
+          ar: { name: "كريب المشروم والترافل بالجبن", desc: "مزيج ثلاث أجبان مع الفطر الطازج وصلصة البيستو وكريمة الترافل.", tag: "اختيار الشيف" }
+        },
+        {
+          id: "lavina-cake",
+          cat: "cakes",
+          price: 3.75,
+          img: "https://lh3.googleusercontent.com/aida/ALJJyrBbR9GsO8RwZ7UlBnw9PEKspHDPAaWtZ-IA4AVmhvw-BdohYZ0Vpd9JIRXyce-AYwMKtAWVSl6wk8ye9spltYkiSXoZi4r94QddLXs522JP3Zxkqs3vO55iUWLRuNTZW3N1k6mjc1QZ5EJqUCOjnipN5diKddkCXcUFEMdxiYBMAXHi-ORB9_OF1CoW70fDrHdzzyNyNjiQuVkvt-AkWb1tBR0q4lrPDVdVepp3IlFzdMBhMH--7QqyEeko",
+          en: { name: "La Vina Basque Cheesecake", desc: "Creamy caramelized Basque cheesecake served with pistachio, caramel or chocolate dip.", tag: "Top Rated" },
+          ar: { name: "تشيزكيك لافينا الباسكية", desc: "تشيزكيك كريمية مكرملة تقدم مع صوص الفستق أو الكراميل أو الشوكولاتة.", tag: "الأعلى تقييماً" }
+        },
+        {
+          id: "choc-layer-cake",
+          cat: "cakes",
+          price: 3.50,
+          img: "https://lh3.googleusercontent.com/aida/ALJJyrBubBSprvQb6WV26v2HYwegnfPiikRy8czfZtBabngUppTi2nqtMm-hFeDOidc7sfeDkglUIVsItCzgrU14HNzepPhP95diTI4eL1niAavPbSzqxXbRVPONOU163eFMxfp1TigvTT6VhjdHwLYCT085E_VjzEgyzIvJ-aF3zXpzfwy1KGzJ5b1Wy4qVj4Z_7ThmbUgzx0EeCuw-FsDTJM_1z7ACYiktWhE-XikCf7oYQ9zwm2SvbwxHoto",
+          en: { name: "Triple Chocolate Layer Cake", desc: "Moist dark cocoa sponge layered with silky Belgian ganache.", tag: "Rich Cocoa" },
+          ar: { name: "كيك الشوكولاتة الثلاثية", desc: "طبقات كيك الكاكاو الغني مع جاناش الشوكولاتة البلجيكية الناعمة.", tag: "شوكولاتة غنية" }
+        },
+        {
+          id: "pistachio-brownie",
+          cat: "cakes",
+          price: 3.95,
+          img: "https://lh3.googleusercontent.com/aida/ALJJyrCemUwew8yj32pdeJXXTVr4c4Hwss6nRLJ9wDFeXwoBsVncUrfE2SlSWULQAQ1EN1NIw2P4hWgHdXkTQ-LK5rmILA2zpAUCgFQKPpRrdl70xJ8qPsiC1R9IAfc3xd2VhRQzNlyAzv359es1VqWyvotrDozhFFP3x2HFtgqzHJ_m491JtQ6z0PSkslPg-AWSx5fyTOaby0TZNKuMv2flrwZuvQt5mUYDdhbKaC4C77LKUBkxK6ZCmHGf3Y8",
+          en: { name: "Pistachio Ice Cream Brownie", desc: "Warm fudge brownie topped with vanilla gelato, milk chocolate & crushed pistachio.", tag: "Warm & Cold" },
+          ar: { name: "براوني الفستق مع الآيس كريم", desc: "براوني دافئ مع آيس كريم الفانيلا وشوكولاتة الحليب والفستق الحلبي.", tag: "دافئ وبارد" }
+        },
+        {
+          id: "tropical-smoothie",
+          cat: "drinks",
+          price: 2.95,
+          img: "https://lh3.googleusercontent.com/aida/ALJJyrCemUwew8yj32pdeJXXTVr4c4Hwss6nRLJ9wDFeXwoBsVncUrfE2SlSWULQAQ1EN1NIw2P4hWgHdXkTQ-LK5rmILA2zpAUCgFQKPpRrdl70xJ8qPsiC1R9IAfc3xd2VhRQzNlyAzv359es1VqWyvotrDozhFFP3x2HFtgqzHJ_m491JtQ6z0PSkslPg-AWSx5fyTOaby0TZNKuMv2flrwZuvQt5mUYDdhbKaC4C77LKUBkxK6ZCmHGf3Y8",
+          en: { name: "Mango Strawberry Smoothie", desc: "Refreshing icy blend of ripe mango, strawberry swirl & chia.", tag: "Refreshing" },
+          ar: { name: "سموذي المانجو والفراولة", desc: "مزيج مثلج ومنعش من المانجو الناضجة والفراولة وبذور الشيا.", tag: "منعش" }
+        },
+        {
+          id: "pistachio-hot-choc",
+          cat: "drinks",
+          price: 4.50,
+          img: "https://lh3.googleusercontent.com/aida/ALJJyrBubBSprvQb6WV26v2HYwegnfPiikRy8czfZtBabngUppTi2nqtMm-hFeDOidc7sfeDkglUIVsItCzgrU14HNzepPhP95diTI4eL1niAavPbSzqxXbRVPONOU163eFMxfp1TigvTT6VhjdHwLYCT085E_VjzEgyzIvJ-aF3zXpzfwy1KGzJ5b1Wy4qVj4Z_7ThmbUgzx0EeCuw-FsDTJM_1z7ACYiktWhE-XikCf7oYQ9zwm2SvbwxHoto",
+          en: { name: "Pistachio Hot Chocolate", desc: "Pure melted pistachio chocolate steamed with velvety milk.", tag: "Signature" },
+          ar: { name: "هوت شوكليت بالفستق", desc: "شوكولاتة الفستق الفاخرة ممزوجة بالحليب المبخر الساخن.", tag: "مميز" }
+        },
+        {
+          id: "americano-coffee",
+          cat: "drinks",
+          price: 2.25,
+          img: "https://lh3.googleusercontent.com/aida/ALJJyrBubBSprvQb6WV26v2HYwegnfPiikRy8czfZtBabngUppTi2nqtMm-hFeDOidc7sfeDkglUIVsItCzgrU14HNzepPhP95diTI4eL1niAavPbSzqxXbRVPONOU163eFMxfp1TigvTT6VhjdHwLYCT085E_VjzEgyzIvJ-aF3zXpzfwy1KGzJ5b1Wy4qVj4Z_7ThmbUgzx0EeCuw-FsDTJM_1z7ACYiktWhE-XikCf7oYQ9zwm2SvbwxHoto",
+          en: { name: "Freshly Brewed Americano", desc: "Smooth, aromatic espresso over hot water — pairs perfectly with La Vina.", tag: "Daily Brew" },
+          ar: { name: "أمريكانو طازج", desc: "إسبريسو غني ومتوازن مع الماء الساخن — مثالي بجانب الحلويات.", tag: "قهوة يومية" }
+        }
+      ];
+
+      let currentLang = "en";
+      let currentCat = "sweets";
+      let currentService = "delivery";
+      const bag = {};
+
+      const menuGrid = document.getElementById("menu-grid");
+      const langToggle = document.getElementById("lang-toggle");
+      const langLabel = document.getElementById("lang-label");
+      const bagBackdrop = document.getElementById("bag-backdrop");
+      const openBagBtn = document.getElementById("open-bag-btn");
+      const closeBagBtn = document.getElementById("close-bag-btn");
+      const bagItemsList = document.getElementById("bag-items-list");
+      const bagSubtotal = document.getElementById("bag-subtotal");
+      const headerBagCount = document.getElementById("header-bag-count");
+      const whatsappCheckoutBtn = document.getElementById("whatsapp-checkout-btn");
+
+      // Subtle interactive 3D tilt on Hero Stage
+      const heroStage = document.getElementById("hero-3d-stage");
+      if (heroStage) {
+        heroStage.addEventListener("mousemove", (e) => {
+          const rect = heroStage.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          heroStage.style.transform = `rotateY(${(-6 + x * 12).toFixed(2)}deg) rotateX(${(4 - y * 10).toFixed(2)}deg)`;
+        });
+        heroStage.addEventListener("mouseleave", () => {
+          heroStage.style.transform = "rotateY(-6deg) rotateX(4deg)";
+        });
+      }
+
+      function attachCardTilt(card) {
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `rotateY(${(x * 8).toFixed(2)}deg) rotateX(${(-y * 8).toFixed(2)}deg) translateY(-4px)`;
+        });
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "";
+        });
+      }
+
+      function renderMenu() {
+        const dict = i18n[currentLang];
+        const filtered = menuItems.filter(item => item.cat === currentCat);
+        menuGrid.innerHTML = filtered.map(item => {
+          const text = item[currentLang];
+          return `
+            <div class="card-3d-wrap h-full">
+              <article class="card-3d bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden flex flex-col justify-between h-full">
+                <div>
+                  <div class="relative h-52 bg-light-surface-container overflow-hidden border-b border-light-outline-variant">
+                    <img src="${item.img}" alt="${text.name}" class="w-full h-full object-cover">
+                    <span data-design-text-token="label-md" class="absolute top-3 start-3 px-3 py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md">
+                      ${text.tag}
+                    </span>
+                    <span data-design-text-token="label-lg" class="absolute bottom-3 end-3 px-3 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container border border-light-outline-variant font-label text-label-lg tabular-nums">
+                      ${item.price.toFixed(2)} ${dict.currency}
+                    </span>
+                  </div>
+                  <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">${text.name}</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">${text.desc}</p>
+                  </div>
+                </div>
+                <footer class="p-gutter-md pt-0">
+                  <button
+                    type="button"
+                    data-add-id="${item.id}"
+                    class="add-to-bag-btn btn-3d w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 bg-light-primary text-light-on-primary rounded font-label text-label-lg"
+                  >
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+                    <span data-design-text-token="label-lg">${dict.addBtn}</span>
+                  </button>
+                </footer>
+              </article>
+            </div>
+          `;
+        }).join("");
+
+        menuGrid.querySelectorAll(".card-3d").forEach(attachCardTilt);
+        menuGrid.querySelectorAll(".add-to-bag-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-add-id");
+            bag[id] = (bag[id] || 0) + 1;
+            updateBagUI();
+          });
+        });
+      }
+
+      function updateBagUI() {
+        const dict = i18n[currentLang];
+        const entries = Object.entries(bag).filter(([, qty]) => qty > 0);
+        const totalCount = entries.reduce((sum, [, qty]) => sum + qty, 0);
+        headerBagCount.textContent = String(totalCount);
+
+        if (entries.length === 0) {
+          bagItemsList.innerHTML = `<p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">${dict.bagEmpty}</p>`;
+          bagSubtotal.textContent = `0.00 ${dict.currency}`;
+          whatsappCheckoutBtn.href = "https://wa.me/962798360008?text=" + encodeURIComponent(currentLang === "ar" ? "مرحباً كريبيلو، أود الاستفسار عن الطلب." : "Hello Crepello, I would like to place an order.");
+          return;
+        }
+
+        let subtotal = 0;
+        const lines = [];
+        bagItemsList.innerHTML = entries.map(([id, qty]) => {
+          const item = menuItems.find(m => m.id === id);
+          if (!item) return "";
+          const lineTotal = item.price * qty;
+          subtotal += lineTotal;
+          const name = item[currentLang].name;
+          lines.push(`${qty}x ${name} (${lineTotal.toFixed(2)} ${dict.currency})`);
+          return `
+            <div class="flex items-center justify-between gap-gutter-sm p-3 rounded border border-light-outline-variant bg-light-surface-container-low">
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">${name}</p>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary tabular-nums">${lineTotal.toFixed(2)} ${dict.currency}</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <button type="button" data-qty-id="${id}" data-delta="-1" class="qty-btn w-8 h-8 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface flex items-center justify-center">-</button>
+                <span class="font-label text-label-lg tabular-nums w-6 text-center">${qty}</span>
+                <button type="button" data-qty-id="${id}" data-delta="1" class="qty-btn w-8 h-8 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface flex items-center justify-center">+</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        bagSubtotal.textContent = `${subtotal.toFixed(2)} ${dict.currency}`;
+        const msgPrefix = currentLang === "ar"
+          ? `مرحباً كريبيلو (${currentService}):\n`
+          : `Hello Crepello (${currentService}):\n`;
+        const msg = msgPrefix + lines.join("\n") + `\n${dict.bagTotalLabel}: ${subtotal.toFixed(2)} ${dict.currency}`;
+        whatsappCheckoutBtn.href = "https://wa.me/962798360008?text=" + encodeURIComponent(msg);
+
+        bagItemsList.querySelectorAll(".qty-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-qty-id");
+            const delta = parseInt(btn.getAttribute("data-delta"), 10);
+            bag[id] = Math.max(0, (bag[id] || 0) + delta);
+            updateBagUI();
+          });
+        });
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        const html = document.documentElement;
+        html.setAttribute("lang", lang);
+        html.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+        langLabel.textContent = lang === "ar" ? "English" : "العربية";
+
+        const dict = i18n[lang];
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key]) el.textContent = dict[key];
+        });
+
+        updateServicePerk();
+        renderMenu();
+        updateBagUI();
+      }
+
+      function updateServicePerk() {
+        const dict = i18n[currentLang];
+        const perkMap = {
+          delivery: dict.perkDelivery,
+          nocontact: dict.perkNoContact,
+          takeaway: dict.perkTakeaway,
+          dinein: dict.perkDineIn,
+          onsite: dict.perkOnSite
+        };
+        document.getElementById("service-perk-text").textContent = perkMap[currentService] || dict.perkDelivery;
+      }
+
+      langToggle.addEventListener("click", () => {
+        applyLanguage(currentLang === "en" ? "ar" : "en");
+      });
+
+      document.querySelectorAll(".service-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentService = btn.getAttribute("data-service");
+          document.querySelectorAll(".service-btn").forEach(b => {
+            const active = b === btn;
+            b.setAttribute("aria-selected", String(active));
+            b.classList.toggle("bg-light-primary", active);
+            b.classList.toggle("text-light-on-primary", active);
+            b.classList.toggle("bg-light-surface-container-low", !active);
+            b.classList.toggle("text-light-on-surface", !active);
+            b.classList.toggle("border", !active);
+            b.classList.toggle("border-light-outline-variant", !active);
+          });
+          updateServicePerk();
+          updateBagUI();
+        });
+      });
+
+      document.querySelectorAll(".menu-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          currentCat = tab.getAttribute("data-cat");
+          document.querySelectorAll(".menu-tab").forEach(t => {
+            const active = t === tab;
+            t.setAttribute("aria-selected", String(active));
+            t.classList.toggle("btn-3d", active);
+            t.classList.toggle("bg-light-primary", active);
+            t.classList.toggle("text-light-on-primary", active);
+            t.classList.toggle("btn-3d-soft", !active);
+            t.classList.toggle("bg-light-surface-container-lowest", !active);
+            t.classList.toggle("text-light-on-surface", !active);
+            t.classList.toggle("border", !active);
+            t.classList.toggle("border-light-outline-variant", !active);
+          });
+          renderMenu();
+        });
+      });
+
+      openBagBtn.addEventListener("click", () => { bagBackdrop.hidden = false; });
+      closeBagBtn.addEventListener("click", () => { bagBackdrop.hidden = true; });
+      bagBackdrop.addEventListener("click", (e) => { if (e.target === bagBackdrop) bagBackdrop.hidden = true; });
+
+      renderMenu();
+      updateBagUI();
+    })();
+  </script>
+
+
+</body></html>
